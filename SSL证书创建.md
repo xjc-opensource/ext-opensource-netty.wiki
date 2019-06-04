@@ -4,7 +4,7 @@
 
 **SSL单向认证证书**
 
-  1、生成服务端私钥和证书
+  1、生成服务端私钥和证书.
     keytool -genkey -alias sshserver -keysize 2048 -validity 7200 -keyalg RSA -dname "CN=localhost" -keypass server -storepass server -keystore "d:\ssl_server.jks"
 
   * -genkey: 表示要创建一个新的密钥
@@ -18,14 +18,15 @@
   * -storepass server: 密钥库的访问密码为server
   * -keystore "d:\ssl_server.jks": 指定生成的密钥库文件为sChata.jks
 
-  2、生成服务端自签名证书
+  2、生成服务端自签名证书.
     keytool -export -alias sshserver -keystore "d:\ssl_server.jks" -storepass server -file "d:\ssl_server.cer"
 
-  3、生成客户端的密钥对和证书仓库，用于将服务端的证书保存到客户端的授信证书仓库中
+  3、生成客户端的密钥对和证书仓库，用于将服务端的证书保存到客户端的授信证书仓库中.
     keytool -genkey -alias sshclient -keysize 2048 -validity 7200 -keyalg RSA -dname "CN=localhost" -keypass client -storepass client -keystore "d:\ssl_client.jks"
 
   4、将服务端证书导入到客户端的证书仓库中.
     keytool -import -trustcacerts -alias  sshserver  -file "d:\ssl_server.cer" -storepass client -keystore "d:\ssl_client.jks"
+    是否信任此证书? 键入"是"完成导入
 
   5、删除证书.
     keytool -delete -alias sshserver -keystore "d:\ssl_client.jks" -storepass  client

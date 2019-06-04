@@ -1,6 +1,6 @@
  要使用ssl验证,就必须先要生成服务端和客户端的证书，常用的验证分单向认证与双向认证。双向认证需要单向认证的基础上，服务端证书增加客户端的证书的信任.生成工具:  
  Keytool是一个Java数据证书的管理工具，这个工具一般在 %JAVA_HOME%\jre\bin\目录下。  
- 以下以windows下的生成进行说明,打开cmd: cd %JAVA_HOME%\jre\bin\，然后...
+ 以下以windows下的生成进行说明,打开cmd: cd %JAVA_HOME%\jre\bin\，然后如下。
 
 **SSL单向认证证书**
 
